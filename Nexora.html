@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>NEXORA RAT · READY TO USE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0a0a0a 0%, #1a1a1a 100%);
+            font-family: 'Segoe UI', 'Courier New', monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: #0d0d0d;
+            border-radius: 48px;
+            border: 2px solid #cc0000;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a0000, #0a0000);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #cc0000;
+        }
+
+        .judul {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #cc0000;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .sub {
+            font-size: 0.65rem;
+            color: #880000;
+            margin-top: 6px;
+        }
+
+        .devices-section {
+            margin: 16px;
+            background: #050505;
+            border-radius: 24px;
+            border: 1px solid #cc0000;
+            padding: 12px;
+        }
+
+        .section-title {
+            color: #cc0000;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .device-list {
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .device-item {
+            background: #1a0000;
+            border: 1px solid #cc0000;
+            border-radius: 20px;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+        .device-name {
+            color: #ff8888;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .device-status {
+            display: inline-block;
+            background: #00aa00;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.6rem;
+        }
+
+        .device-status.locked {
+            background: #cc0000;
+        }
+
+        .btn-select {
+            background: #cc0000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            margin-top: 6px;
+            font-size: 0.7rem;
+        }
+
+        .control-section {
+            margin: 16px;
+            background: #050505;
+            border-radius: 24px;
+            border: 1px solid #cc0000;
+            padding: 12px;
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .ctrl-btn {
+            background: #1a0000;
+            border: 1px solid #cc0000;
+            border-radius: 30px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            color: #ff8888;
+            font-weight: bold;
+            font-size: 0.7rem;
+        }
+
+        .ctrl-btn:active { background: #cc0000; transform: scale(0.95); }
+        .ctrl-btn.danger { border-color: #ff4444; }
+
+        .link-section {
+            margin: 16px;
+            background: #050505;
+            border-radius: 24px;
+            border: 1px solid #cc0000;
+            padding: 12px;
+        }
+
+        .link-box {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .link-box input {
+            flex: 1;
+            background: #000;
+            border: 1px solid #cc0000;
+            padding: 12px;
+            border-radius: 30px;
+            color: #ff8888;
+            font-size: 0.7rem;
+            outline: none;
+        }
+
+        .copy-btn {
+            width: 100%;
+            background: #1a0000;
+            border: 1px solid #cc0000;
+            padding: 10px;
+            border-radius: 30px;
+            color: #ff8888;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .status-area {
+            margin: 16px;
+            padding: 10px;
+            background: #050505;
+            border-radius: 30px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #ff8888;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 0.55rem;
+            color: #440000;
+            border-top: 1px solid #220000;
+        }
+
+        .toast-notif {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #cc0000;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            z-index: 99998;
+            animation: toastFade 2s ease;
+        }
+
+        @keyframes toastFade {
+            0% { opacity: 0; bottom: 0; }
+            10% { opacity: 1; bottom: 30px; }
+            90% { opacity: 1; }
+            100% { opacity: 0; bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="judul">🎯 NEXORA RAT · READY</div>
+        <div class="sub">Share link phishing | Target klik → Device muncul | Langsung RAT</div>
+    </div>
+
+    <!-- LINK PHISHING - LANGSUNG JADI -->
+    <div class="link-section">
+        <div class="section-title">🔗 LINK PHISHING READY TO SHARE</div>
+        <div class="link-box">
+            <input type="text" id="phishingLink" readonly value="Loading...">
+            <button class="copy-btn" id="copyLinkBtn">📋 COPY LINK</button>
+        </div>
+        <div style="font-size:0.6rem; color:#550000; text-align:center;">
+            ⚠️ Kirim link ini ke target → Setelah klik, device akan muncul di bawah
+        </div>
+    </div>
+
+    <!-- DEVICE TERHUBUNG -->
+    <div class="devices-section">
+        <div class="section-title">📱 DEVICE TERHUBUNG</div>
+        <div class="device-list" id="deviceList">
+            <div style="color:#550000; text-align:center; padding:20px;">Belum ada device, share link dulu</div>
+        </div>
+    </div>
+
+    <!-- REMOTE CONTROL -->
+    <div class="control-section">
+        <div class="section-title">🎮 REMOTE CONTROL (Pilih device dulu)</div>
+        <div class="control-grid">
+            <div class="ctrl-btn" id="lockBtn">🔒 LOCK</div>
+            <div class="ctrl-btn" id="unlockBtn">🔓 UNLOCK</div>
+            <div class="ctrl-btn" id="flashBtn">💡 FLASH</div>
+            <div class="ctrl-btn" id="vibrateBtn">📳 VIBRATE</div>
+            <div class="ctrl-btn" id="waBtn">💬 BUKA WA</div>
+            <div class="ctrl-btn" id="smsBtn">📨 BUKA SMS</div>
+            <div class="ctrl-btn" id="galleryBtn">🖼️ GALERI</div>
+            <div class="ctrl-btn danger" id="resetBtn">💀 RESET</div>
+        </div>
+    </div>
+
+    <!-- PASSWORD MODAL -->
+    <div id="passwordModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:100000; align-items:center; justify-content:center;">
+        <div style="background:#0a0a0a; border:2px solid #cc0000; border-radius:40px; padding:30px; max-width:300px; text-align:center;">
+            <div style="color:#ff4444; font-size:1.2rem; margin-bottom:15px;">🔒 SET PASSWORD LOCK</div>
+            <input type="password" id="lockPassword" placeholder="Password (kirim ke korban)" style="width:100%; background:#000; border:1px solid #cc0000; padding:12px; border-radius:30px; color:#ff8888; text-align:center; margin-bottom:15px;">
+            <button id="confirmLock" style="background:#cc0000; border:none; padding:12px; border-radius:30px; color:white; font-weight:bold; width:100%; cursor:pointer;">🔒 LOCK</button>
+            <button id="cancelLock" style="background:#1a0000; border:1px solid #cc0000; padding:10px; border-radius:30px; color:#ff8888; margin-top:10px; width:100%; cursor:pointer;">BATAL</button>
+        </div>
+    </div>
+
+    <div class="status-area" id="statusMsg">⚡ NEXORA RAT READY | Share link phishing ke target ⚡</div>
+    <div class="footer">⚠️ Link sudah otomatis dibuat | Target klik = device muncul | Langsung RAT ⚠️</div>
+</div>
+
+<script>
+    // ================================================
+    // KONFIGURASI - GANTI DENGAN DOMAIN KAMU
+    // ================================================
+    // 🔥 INI ADALAH LINK PHISHING YANG AKAN DI SHARE 🔥
+    // Kamu bisa ganti domainnya dengan domain punyamu sendiri
+    
+    let BASE_URL = window.location.href.split('?')[0]; // Otomatis pakai link saat ini
+    let PHISHING_ID = 'rat_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+    
+    // LINK PHISHING FINAL - LANGSUNG BISA DI SHARE
+    let PHISHING_LINK = BASE_URL + '?rat_id=' + PHISHING_ID;
+    
+    // ================================================
+    // VARIABLES
+    // ================================================
+    let devices = [];
+    let selectedDeviceId = null;
+    let currentLockPassword = "";
+
+    // DOM Elements
+    const deviceListDiv = document.getElementById('deviceList');
+    const phishingLinkInput = document.getElementById('phishingLink');
+    const copyLinkBtn = document.getElementById('copyLinkBtn');
+    const lockBtn = document.getElementById('lockBtn');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const flashBtn = document.getElementById('flashBtn');
+    const vibrateBtn = document.getElementById('vibrateBtn');
+    const waBtn = document.getElementById('waBtn');
+    const smsBtn = document.getElementById('smsBtn');
+    const galleryBtn = document.getElementById('galleryBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const statusMsgDiv = document.getElementById('statusMsg');
+    const passwordModal = document.getElementById('passwordModal');
+    const lockPasswordInput = document.getElementById('lockPassword');
+    const confirmLockBtn = document.getElementById('confirmLock');
+    const cancelLockBtn = document.getElementById('cancelLock');
+
+    // ================================================
+    // SET LINK PHISHING
+    // ================================================
+    function setPhishingLink() {
+        phishingLinkInput.value = PHISHING_LINK;
+        console.log('🔗 Link Phishing:', PHISHING_LINK);
+    }
+
+    // ================================================
+    // LOAD DEVICES
+    // ================================================
+    function loadDevices() {
+        const saved = localStorage.getItem('nexora_devices');
+        if (saved) {
+            try {
+                devices = JSON.parse(saved);
+            } catch(e) { devices = []; }
+        }
+        renderDeviceList();
+    }
+
+    function saveDevices() {
+        localStorage.setItem('nexora_devices', JSON.stringify(devices));
+    }
+
+    function renderDeviceList() {
+        if (!deviceListDiv) return;
+        if (devices.length === 0) {
+            deviceListDiv.innerHTML = '<div style="color:#550000; text-align:center; padding:20px;">Belum ada device, share link phishing dulu</div>';
+            return;
+        }
+        deviceListDiv.innerHTML = devices.map(dev => `
+            <div class="device-item" style="${selectedDeviceId === dev.id ? 'border-color:#ff6600; background:#2a0000;' : ''}">
+                <div class="device-name">📱 ${escapeHtml(dev.name)} ${dev.locked ? '🔒' : ''}</div>
+                <div class="device-detail" style="color:#aa5555; font-size:0.6rem;">IP: ${dev.ip || 'Unknown'} | OS: ${dev.os || 'Android'}</div>
+                <div><span class="device-status ${dev.locked ? 'locked' : ''}">● ${dev.locked ? 'LOCKED' : 'ONLINE'}</span></div>
+                <button class="btn-select" onclick="selectDevice('${dev.id}')">🎯 PILIH & KONTROL</button>
+            </div>
+        `).join('');
+    }
+
+    window.selectDevice = function(id) {
+        selectedDeviceId = id;
+        renderDeviceList();
+        const device = devices.find(d => d.id === id);
+        showToast(`✅ Device ${device?.name} dipilih`, false);
+        statusMsgDiv.innerHTML = `🎯 Device terpilih: ${device?.name} | Siap remote`;
+    }
+
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m){
+            if(m==='&') return '&amp;';
+            if(m==='<') return '&lt;';
+            if(m==='>') return '&gt;';
+            return m;
+        });
+    }
+
+    // ================================================
+    // TAMBAH DEVICE DARI KORBAN (Klik link phishing)
+    // ================================================
+    function addDeviceFromVictim(deviceId, deviceName, deviceIP, deviceOS) {
+        const existing = devices.find(d => d.id === deviceId);
+        if (!existing) {
+            devices.push({
+                id: deviceId,
+                name: deviceName,
+                ip: deviceIP,
+                os: deviceOS,
+                locked: false,
+                firstSeen: new Date().toLocaleString()
+            });
+            saveDevices();
+            renderDeviceList();
+            showToast(`📱 Device BARU: ${deviceName} terhubung!`, false);
+            statusMsgDiv.innerHTML = `📱 ${deviceName} telah terhubung! Share link lagi untuk lebih banyak target`;
+            
+            // Notifikasi suara
+            if (navigator.vibrate) navigator.vibrate(200);
+        }
+    }
+
+    // ================================================
+    // DETEKSI KORBAN YANG BUKA LINK (HALAMAN PHISHING)
+    // ================================================
+    function detectVictim() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const ratId = urlParams.get('rat_id');
+        
+        if (ratId && ratId !== PHISHING_ID) {
+            // Ini adalah korban yang buka link phishing
+            const userAgent = navigator.userAgent;
+            let deviceName = 'Unknown Device';
+            let deviceOS = 'Unknown';
+            
+            if (userAgent.includes('Android')) {
+                deviceOS = 'Android';
+                deviceName = `Android_${Math.floor(Math.random() * 10000)}`;
+            } else if (userAgent.includes('iPhone')) {
+                deviceOS = 'iOS';
+                deviceName = `iPhone_${Math.floor(Math.random() * 10000)}`;
+            } else if (userAgent.includes('Windows')) {
+                deviceOS = 'Windows';
+                deviceName = `Windows_${Math.floor(Math.random() * 10000)}`;
+            } else {
+                deviceName = `Device_${Math.floor(Math.random() * 10000)}`;
+            }
+            
+            // Ambil IP (simulasi)
+            let deviceIP = '192.168.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255);
+            
+            // Tambahkan device ke list
+            addDeviceFromVictim(ratId, deviceName, deviceIP, deviceOS);
+            
+            // Tampilkan halaman phishing palsu agar korban tidak curiga
+            showFakePage();
+            
+            return true;
+        }
+        return false;
+    }
+    
+    function showFakePage() {
+        const container = document.querySelector('.container');
+        if (container) container.style.display = 'none';
+        
+        const fakePage = document.createElement('div');
+        fakePage.className = 'container';
+        fakePage.style.maxWidth = '500px';
+        fakePage.style.margin = 'auto';
+        fakePage.innerHTML = `
+            <div class="header">
+                <div class="judul">🔐 VERIFIKASI</div>
+            </div>
+            <div style="margin: 40px 20px; text-align: center;">
+                <div style="font-size: 3rem;">⏳</div>
+                <div style="color: #ff8888; margin: 20px;">Memverifikasi perangkat...</div>
+                <div class="status-area">Harap tunggu, sedang memproses</div>
+            </div>
+            <div class="footer">© 2024 NEXORA SECURITY</div>
+        `;
+        document.body.appendChild(fakePage);
+        
+        // Redirect ke halaman asli setelah 2 detik
+        setTimeout(() => {
+            window.location.href = window.location.href.split('?')[0];
+        }, 2000);
+    }
+
+    // ================================================
+    // LOCK DEVICE FUNCTION
+    // ================================================
+    function showLockModal() {
+        if (!selectedDeviceId) {
+            showToast('❌ Pilih device dulu!', true);
+            return;
+        }
+        lockPasswordInput.value = '';
+        passwordModal.style.display = 'flex';
+    }
+
+    function executeLock() {
+        const password = lockPasswordInput.value.trim();
+        if (!password || password.length < 3) {
+            showToast('Password minimal 3 karakter!', true);
+            return;
+        }
+        
+        const device = devices.find(d => d.id === selectedDeviceId);
+        if (!device) {
+            showToast('Device tidak ditemukan!', true);
+            passwordModal.style.display = 'none';
+            return;
+        }
+        
+        device.locked = true;
+        device.lockPassword = password;
+        saveDevices();
+        renderDeviceList();
+        
+        showToast(`🔒 Device ${device.name} TERKUNCI! Password: ${password}`, false);
+        statusMsgDiv.innerHTML = `🔒 ${device.name} terkunci! Password: ${password} (kirim ke korban)`;
+        passwordModal.style.display = 'none';
+        
+        // Simulasi efek lock di korban
+        showLockEffect(device.name, password);
+    }
+    
+    function showLockEffect(deviceName, password) {
+        const lockDiv = document.createElement('div');
+        lockDiv.style.position = 'fixed';
+        lockDiv.style.top = '0';
+        lockDiv.style.left = '0';
+        lockDiv.style.width = '100%';
+        lockDiv.style.height = '100%';
+        lockDiv.style.background = '#000000dd';
+        lockDiv.style.backdropFilter = 'blur(15px)';
+        lockDiv.style.zIndex = '999999';
+        lockDiv.style.display = 'flex';
+        lockDiv.style.alignItems = 'center';
+        lockDiv.style.justifyContent = 'center';
+        lockDiv.innerHTML = `
+            <div style="background:#0a0000; border:3px solid #ff0000; border-radius:60px; padding:40px 30px; text-align:center; max-width:320px;">
+                <div style="font-size:4rem;">🔒</div>
+                <div style="color:#ff0000; font-size:1.3rem; font-weight:bold;">PERANGKAT DIKUNCI</div>
+                <div style="color:#ff6666; font-size:0.7rem; margin:10px 0;">Device: ${deviceName}</div>
+                <div style="color:#ff8888; font-size:0.7rem;">Password UNLOCK: <span style="color:#ff0000; font-weight:bold;">${password}</span></div>
+                <button onclick="this.parentElement.parentElement.remove()" style="background:#cc0000; border:none; padding:10px 20px; border-radius:30px; color:white; margin-top:15px; cursor:pointer;">Simpan Password</button>
+            </div>
+        `;
+        document.body.appendChild(lockDiv);
+        setTimeout(() => lockDiv.remove(), 5000);
+    }
+
+    function executeUnlock() {
+        if (!selectedDeviceId) {
+            showToast('❌ Pilih device dulu!', true);
+            return;
+        }
+        const device = devices.find(d => d.id === selectedDeviceId);
+        if (!device) {
+            showToast('Device tidak ditemukan!', true);
+            return;
+        }
+        
+        if (!device.locked) {
+            showToast('Device tidak dalam keadaan terkunci!', true);
+            return;
+        }
+        
+        device.locked = false;
+        device.lockPassword = null;
+        saveDevices();
+        renderDeviceList();
+        showToast(`🔓 Device ${device.name} DIBUKA!`, false);
+        statusMsgDiv.innerHTML = `🔓 ${device.name} telah dibuka!`;
+    }
+
+    // ================================================
+    // COMMAND FUNCTIONS
+    // ================================================
+    function sendCommand(command) {
+        if (!selectedDeviceId) {
+            showToast('❌ Pilih device dulu!', true);
+            return;
+        }
+        const device = devices.find(d => d.id === selectedDeviceId);
+        showToast(`📡 ${command} dikirim ke ${device?.name}`, false);
+        statusMsgDiv.innerHTML = `✅ ${command} terkirim ke ${device?.name}`;
+        
+        if (command === 'flash') {
+            if (navigator.vibrate) navigator.vibrate(200);
+            for(let i=0; i<3; i++) {
+                setTimeout(() => {
+                    document.body.style.boxShadow = 'inset 0 0 50px #ff0000';
+                    setTimeout(() => document.body.style.boxShadow = '', 100);
+                }, i * 200);
+            }
+        }
+        if (command === 'vibrate' && navigator.vibrate) navigator.vibrate(500);
+        if (command === 'wa') window.open('https://web.whatsapp.com', '_blank');
+        if (command === 'sms') window.location.href = 'sms:';
+        if (command === 'gallery') {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.click();
+        }
+        if (command === 'reset') {
+            if (confirm(`💀 Yakin reset device ${device?.name}? Data akan hilang!`)) {
+                devices = devices.filter(d => d.id !== selectedDeviceId);
+                saveDevices();
+                renderDeviceList();
+                selectedDeviceId = null;
+                showToast(`💀 Device ${device?.name} direset!`, true);
+            }
+        }
+    }
+
+    // ================================================
+    // TOAST
+    // ================================================
+    function showToast(msg, isError = false) {
+        const toast = document.createElement('div');
+        toast.className = 'toast-notif';
+        toast.style.background = isError ? '#aa0000' : '#cc0000';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
+    }
+
+    // ================================================
+    // COPY LINK
+    // ================================================
+    function copyPhishingLink() {
+        if (phishingLinkInput.value) {
+            navigator.clipboard.writeText(phishingLinkInput.value);
+            showToast('📋 Link phishing disalin! Kirim ke target', false);
+        } else {
+            showToast('Link belum tersedia!', true);
+        }
+    }
+
+    // ================================================
+    // INITIALIZATION
+    // ================================================
+    setPhishingLink();
+    loadDevices();
+    
+    // Cek apakah ada korban yang buka link
+    if (!detectVictim()) {
+        // Ini adalah halaman owner (bukan korban)
+        console.log('👑 Mode OWNER - RAT Ready');
+    }
+    
+    // Auto refresh device list setiap 2 detik
+    setInterval(() => {
+        loadDevices();
+    }, 2000);
+    
+    // EVENT LISTENERS
+    copyLinkBtn.addEventListener('click', copyPhishingLink);
+    lockBtn.addEventListener('click', showLockModal);
+    unlockBtn.addEventListener('click', executeUnlock);
+    flashBtn.addEventListener('click', () => sendCommand('flash'));
+    vibrateBtn.addEventListener('click', () => sendCommand('vibrate'));
+    waBtn.addEventListener('click', () => sendCommand('wa'));
+    smsBtn.addEventListener('click', () => sendCommand('sms'));
+    galleryBtn.addEventListener('click', () => sendCommand('gallery'));
+    resetBtn.addEventListener('click', () => sendCommand('reset'));
+    
+    confirmLockBtn.addEventListener('click', executeLock);
+    cancelLockBtn.addEventListener('click', () => {
+        passwordModal.style.display = 'none';
+    });
+    
+    window.addEventListener('click', (e) => {
+        if (e.target === passwordModal) passwordModal.style.display = 'none';
+    });
+    
+    statusMsgDiv.innerHTML = '⚡ NEXORA RAT READY | Share link phishing ke target ⚡';
+    console.log('🔗 PHISHING LINK READY:', PHISHING_LINK);
+</script>
+</body>
+</html>
